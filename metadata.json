@@ -1,0 +1,6 @@
+{
+  "name": "GastroPlan - Planificador de Menús, Despensa y Lista de la Compra",
+  "description": "Gestiona recetas, escala porciones para comensales, sincroniza con el stock de tu despensa, recibe alertas de productos agotados y exporta la lista de compras del mes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

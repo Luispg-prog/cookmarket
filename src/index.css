@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+:root {
+  --brand-navy: #123a59;
+  --brand-navy-deep: #0d2a42;
+  --brand-orange: #f7a63b;
+  --brand-orange-strong: #ea8d1f;
+  --brand-cream: #f7f3ee;
+  --brand-cream-strong: #efe4d5;
+  --brand-surface: #ffffff;
+  --brand-surface-soft: #f4f8fa;
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(180deg, var(--brand-cream) 0%, var(--brand-surface-soft) 100%);
+    color: var(--brand-navy-deep);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background: rgba(247, 166, 59, 0.28);
+    color: var(--brand-navy-deep);
+  }
+}
+
+/* Enhanced brand palette overrides to keep the whole app aligned with the logo */
+.bg-emerald-50 { background-color: rgba(18, 58, 89, 0.06) !important; }
+.bg-emerald-100 { background-color: rgba(18, 58, 89, 0.12) !important; }
+.bg-emerald-200 { background-color: rgba(18, 58, 89, 0.18) !important; }
+.bg-emerald-500,
+.bg-emerald-600,
+.bg-emerald-700,
+.bg-emerald-800,
+.bg-emerald-900,
+.from-emerald-600,
+.from-emerald-700,
+.from-emerald-800,
+.to-teal-600,
+.to-teal-700,
+.to-teal-800 {
+  background-color: var(--brand-navy) !important;
+  background-image: none !important;
+}
+
+.text-emerald-600,
+.text-emerald-700,
+.text-emerald-800,
+.text-emerald-900 {
+  color: var(--brand-orange) !important;
+}
+
+.text-emerald-500 {
+  color: var(--brand-orange-strong) !important;
+}
+
+.border-emerald-200,
+.border-emerald-300,
+.border-emerald-500,
+.ring-emerald-500,
+.focus\:ring-emerald-500:focus {
+  border-color: rgba(18, 58, 89, 0.18) !important;
+  box-shadow: 0 0 0 1px rgba(18, 58, 89, 0.18) !important;
+}
+
+.bg-slate-900 {
+  background-color: var(--brand-navy-deep) !important;
+}
+
+.bg-slate-50 {
+  background-color: rgba(247, 243, 238, 0.9) !important;
+}
+
+.text-slate-900 {
+  color: var(--brand-navy-deep) !important;
+}
+
+/* Custom subtle scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Print optimizations for grocery sheet */
+@media print {
+  header, nav, button, .print\:hidden {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .page-break {
+    page-break-after: always;
+  }
+}
+
+.print-only {
+  display: none;
+}
+

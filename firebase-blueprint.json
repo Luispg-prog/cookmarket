@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile representation in GastroPlan",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 256 },
+        "displayName": { "type": "string", "maxLength": 128 },
+        "photoURL": { "type": "string", "maxLength": 512 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "email"]
+    },
+    "Recipe": {
+      "title": "Recipe",
+      "description": "Shared recipes accessible to all users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "servings": { "type": "number" },
+        "prepTime": { "type": "number" },
+        "category": { "type": "string", "maxLength": 64 },
+        "difficulty": { "type": "string", "maxLength": 32 },
+        "ingredients": { "type": "array" },
+        "instructions": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 2048 },
+        "tags": { "type": "array" },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["title", "servings", "prepTime", "category", "ingredients", "instructions"]
+    },
+    "PantryItem": {
+      "title": "PantryItem",
+      "description": "Individual pantry inventory item owned by a user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 64 },
+        "currentStock": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 32 },
+        "minAlertStock": { "type": "number" },
+        "expirationDate": { "type": "string", "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "lastUpdated": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["name", "category", "currentStock", "unit", "minAlertStock"]
+    },
+    "ScheduledMeal": {
+      "title": "ScheduledMeal",
+      "description": "Weekly calendar scheduled meal owned by a user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "recipeId": { "type": "string", "maxLength": 128 },
+        "week": { "type": "number" },
+        "day": { "type": "string", "maxLength": 32 },
+        "mealTime": { "type": "string", "maxLength": 32 },
+        "servings": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "cooked": { "type": "boolean" }
+      },
+      "required": ["recipeId", "week", "day", "mealTime", "servings"]
+    },
+    "PlannedRecipe": {
+      "title": "PlannedRecipe",
+      "description": "Summary planning entry for a recipe by a user",
+      "type": "object",
+      "properties": {
+        "recipeId": { "type": "string", "maxLength": 128 },
+        "servings": { "type": "number" },
+        "frequency": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "cookedTimes": { "type": "number" }
+      },
+      "required": ["recipeId", "servings", "frequency"]
+    },
+    "ManualShoppingItem": {
+      "title": "ManualShoppingItem",
+      "description": "Custom shopping item added manually by a user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 160 },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 32 },
+        "category": { "type": "string", "maxLength": 64 },
+        "checked": { "type": "boolean" }
+      },
+      "required": ["name", "quantity", "unit", "category"]
+    }
+  },
+  "firestore": {
+    "/recipes/{recipeId}": {
+      "schema": "Recipe",
+      "description": "Shared recipes collection accessible to all users for reading; authenticated users can upload and manage their recipes."
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Profile data for an authenticated user."
+    },
+    "/users/{userId}/pantry/{itemId}": {
+      "schema": "PantryItem",
+      "description": "Personal pantry items owned and managed exclusively by the user."
+    },
+    "/users/{userId}/scheduledMeals/{mealId}": {
+      "schema": "ScheduledMeal",
+      "description": "Personal monthly calendar meal schedule owned exclusively by the user."
+    },
+    "/users/{userId}/plannedRecipes/{plannedId}": {
+      "schema": "PlannedRecipe",
+      "description": "Personal recipe planning records owned exclusively by the user."
+    },
+    "/users/{userId}/manualShoppingItems/{itemId}": {
+      "schema": "ManualShoppingItem",
+      "description": "Personal extra shopping list items added by the user."
+    }
+  }
+}

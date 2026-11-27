@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Connection testing endpoint for boot verification
+    match /test/connection {
+      allow read: if true;
+    }
+
+    // Shared recipe catalog: anyone can read; authenticated users can create & manage
+    match /recipes/{recipeId} {
+      allow read: if true;
+      allow create: if isSignedIn() && isValidId(recipeId);
+      allow update, delete: if isSignedIn() && isValidId(recipeId) && 
+        (resource.data.authorId == request.auth.uid || !('authorId' in resource.data));
+    }
+
+    // User profile and private subcollections for personal pantry, meal plan & shopping
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      // Private Pantry
+      match /pantry/{itemId} {
+        allow read, write: if isOwner(userId) && isValidId(itemId);
+      }
+
+      // Private Scheduled Meals (Calendar by Week/Day/Meal)
+      match /scheduledMeals/{mealId} {
+        allow read, write: if isOwner(userId) && isValidId(mealId);
+      }
+
+      // Private Planned Recipes
+      match /plannedRecipes/{plannedId} {
+        allow read, write: if isOwner(userId) && isValidId(plannedId);
+      }
+
+      // Private Manual Shopping Items
+      match /manualShoppingItems/{itemId} {
+        allow read, write: if isOwner(userId) && isValidId(itemId);
+      }
+    }
+  }
+}
